@@ -9,7 +9,7 @@ const env =
 const siteUrl =
   env.SITE_URL ||
   env.CF_PAGES_URL ||
-  'https://vijaykumar-portfolio.pages.dev';
+  'https://vijaythedev.pages.dev';
 
 export default defineConfig({
   site: siteUrl,

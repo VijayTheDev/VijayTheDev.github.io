@@ -1,0 +1,97 @@
+---
+import type { AchievementItem, EducationItem } from '../data/portfolio';
+
+interface Props {
+  education: EducationItem[];
+  achievement: AchievementItem;
+}
+
+const { education, achievement } = Astro.props;
+---
+
+<section
+  id="education"
+  class="border-t border-[var(--border-hairline)] py-16 sm:py-20"
+  aria-labelledby="education-heading"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <div class="mb-10">
+      <p class="font-mono text-xs font-medium tracking-wider uppercase text-[var(--accent)]">
+        Academic Background
+      </p>
+      <h2 id="education-heading" class="mt-1.5 font-display text-2xl font-bold sm:text-3xl">
+        Education &amp; Recognition
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+        {
+          education.map((edu) => (
+            <article class="editorial-card flex flex-col justify-between rounded-2xl p-6">
+              <div>
+                <p class="font-mono text-xs text-[var(--text-muted)]">{edu.period}</p>
+                <h3 class="mt-2 font-display text-lg font-bold leading-snug text-[var(--text-primary)]">
+                  {edu.degree}
+                </h3>
+                <p class="mt-1.5 text-sm text-[var(--text-secondary)]">{edu.institution}</p>
+              </div>
+
+              <div class="mt-6 flex items-baseline justify-between border-t border-[var(--border-hairline)] pt-4">
+                <span class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                  {edu.scoreLabel}
+                </span>
+                <span class="font-mono text-base font-semibold text-[var(--text-primary)]">
+                  {edu.scoreValue}
+                </span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <article
+        class="flex flex-col justify-between rounded-2xl border p-6 sm:p-7 lg:col-span-5"
+        style="background-color: var(--gold-soft); border-color: var(--gold-border);"
+      >
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-semibold"
+              style="border-color: var(--gold-border); color: var(--gold);"
+            >
+              <svg
+                class="h-3.5 w-3.5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+              <span>{achievement.badge}</span>
+            </span>
+
+            <span class="font-mono text-xs text-[var(--text-muted)]">{achievement.year}</span>
+          </div>
+
+          <h3 class="mt-4 font-display text-xl font-bold leading-snug text-[var(--text-primary)]">
+            {achievement.title}
+          </h3>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {achievement.description}
+          </p>
+        </div>
+
+        <p class="mt-5 font-mono text-xs font-medium" style="color: var(--gold);">
+          Academic Excellence Spotlight
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

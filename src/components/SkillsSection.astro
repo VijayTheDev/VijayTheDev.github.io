@@ -1,0 +1,54 @@
+---
+import type { SkillGroup } from '../data/portfolio';
+
+interface Props {
+  skills: SkillGroup[];
+}
+
+const { skills } = Astro.props;
+---
+
+<section
+  id="skills"
+  class="border-t border-[var(--border-hairline)] py-16 sm:py-20"
+  aria-labelledby="skills-heading"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <div class="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="font-mono text-xs font-medium tracking-wider uppercase text-[var(--accent)]">
+          Technical Stack
+        </p>
+        <h2 id="skills-heading" class="mt-1.5 font-display text-2xl font-bold sm:text-3xl">
+          Skills
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-[var(--text-secondary)]">
+        Languages, operating systems, and tools used across web, Python, and AI projects.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+      {
+        skills.map((group) => (
+          <article class="editorial-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <h3 class="font-display text-lg font-bold text-[var(--text-primary)]">
+                {group.category}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                {group.description}
+              </p>
+            </div>
+
+            <ul class="mt-5 flex flex-wrap gap-2 list-none p-0" aria-label={group.category}>
+              {group.items.map((skill) => (
+                <li class="tech-badge">{skill}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

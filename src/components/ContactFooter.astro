@@ -35,7 +35,7 @@ const currentYear = new Date().getFullYear();
               {profile.email}
             </span>
 
-            <span class="relative inline-flex items-center gap-2">
+            <span class="relative inline-flex items-center">
               <button
                 type="button"
                 class="copy-btn inline-flex min-h-9 min-w-9 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
@@ -70,7 +70,7 @@ const currentYear = new Date().getFullYear();
                 <span class="copy-label">Copy Email</span>
               </button>
               <span
-                class="copy-status pointer-events-none font-mono text-xs font-medium text-[var(--success)] opacity-0 transition-opacity duration-150"
+                class="copy-status pointer-events-none absolute -top-9 right-0 whitespace-nowrap rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-xs font-medium text-[var(--success)] opacity-0 shadow-sm transition-opacity duration-150"
                 role="status"
                 aria-live="polite"
               ></span>
@@ -162,6 +162,8 @@ const currentYear = new Date().getFullYear();
     field.select();
     try {
       return document.execCommand('copy');
+    } catch {
+      return false;
     } finally {
       field.remove();
       previousFocus?.focus({ preventScroll: true });

@@ -129,7 +129,8 @@
   white-space: nowrap !important;
 }
 
-.skip-link:focus-visible {
+.skip-link:focus,
+.skip-link:active {
   position: fixed;
   top: 0.75rem;
   left: 0.75rem;
@@ -144,26 +145,28 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
-.editorial-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-}
+@layer components {
+  .editorial-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
 
-.editorial-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.14);
-}
+  .editorial-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.14);
+  }
 
-.tech-badge {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.25;
-  padding: 0.25rem 0.625rem;
-  border-radius: 9999px;
-  background-color: var(--bg-surface-muted);
-  border: 1px solid var(--border-hairline);
-  color: var(--text-secondary);
+  .tech-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.25;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--bg-surface-muted);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+  }
 }
 
 /* Theme toggle icon visibility driven purely by color-scheme + meta override */

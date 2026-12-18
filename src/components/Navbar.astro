@@ -61,6 +61,7 @@ const { name, monogram, nav } = Astro.props;
         <ul
           id="primary-menu"
           class="nav-menu m-0 list-none p-0 md:flex md:items-center md:gap-1"
+          popover="auto"
           data-primary-menu
         >
           {
@@ -84,16 +85,18 @@ const { name, monogram, nav } = Astro.props;
 </header>
 
 <style>
-  @media (max-width: 767px) {
+  @media (width < 48rem) {
     .menu-trigger {
       anchor-name: --nav-menu-trigger;
     }
 
-    .nav-menu[popover] {
+    .nav-menu[popover],
+    .nav-menu[data-fallback-open] {
       position: fixed;
       inset: auto;
       top: 4.25rem;
       right: 1.25rem;
+      z-index: 50;
       width: min(15rem, calc(100dvw - 2.5rem));
       padding: 0.5rem;
       border-radius: 0.875rem;
@@ -114,8 +117,23 @@ const { name, monogram, nav } = Astro.props;
       backdrop-filter: blur(2px);
     }
 
-    .nav-menu:not([popover]) {
+    .nav-menu:not([popover]):not([data-fallback-open]) {
       display: none;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .nav-menu[popover] {
+      position: static;
+      inset: auto;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: visible;
+      color: inherit;
+      background-color: transparent;
     }
   }
 </style>
@@ -124,39 +142,81 @@ const { name, monogram, nav } = Astro.props;
   const menu = document.querySelector<HTMLUListElement>('[data-primary-menu]');
   const trigger = document.querySelector<HTMLButtonElement>('[data-menu-trigger]');
   const desktopMql = window.matchMedia('(min-width: 768px)');
+  const supportsPopover = 'popover' in HTMLElement.prototype;
+
+  function closeFallbackMenu() {
+    if (!menu || !trigger) return;
+    menu.removeAttribute('data-fallback-open');
+    trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeMenu() {
+    if (!menu || !trigger) return;
+    if (supportsPopover && menu.hasAttribute('popover')) {
+      try {
+        if (menu.matches(':popover-open')) menu.hidePopover();
+      } catch (_) {}
+    } else {
+      closeFallbackMenu();
+    }
+  }
 
   function syncMenuMode() {
     if (!menu || !trigger) return;
     if (desktopMql.matches) {
-      if (menu.hasAttribute('popover')) {
-        try {
-          if (menu.matches(':popover-open')) menu.hidePopover();
-        } catch (_) {}
-        menu.removeAttribute('popover');
-      }
+      closeMenu();
+      menu.removeAttribute('popover');
       trigger.setAttribute('aria-expanded', 'false');
-    } else {
+    } else if (supportsPopover) {
+      menu.removeAttribute('data-fallback-open');
       if (!menu.hasAttribute('popover')) {
         menu.setAttribute('popover', 'auto');
       }
+    } else {
+      menu.removeAttribute('popover');
+      closeFallbackMenu();
     }
   }
 
   syncMenuMode();
   desktopMql.addEventListener('change', syncMenuMode);
 
-  menu?.addEventListener('toggle', (event) => {
-    const toggleEvent = event as ToggleEvent;
-    trigger?.setAttribute('aria-expanded', toggleEvent.newState === 'open' ? 'true' : 'false');
-  });
+  if (supportsPopover) {
+    menu?.addEventListener('toggle', (event) => {
+      const toggleEvent = event as ToggleEvent;
+      trigger?.setAttribute('aria-expanded', toggleEvent.newState === 'open' ? 'true' : 'false');
+    });
+  } else {
+    trigger?.addEventListener('click', () => {
+      if (!menu || desktopMql.matches) return;
+      const isOpen = menu.hasAttribute('data-fallback-open');
+      if (isOpen) {
+        closeFallbackMenu();
+      } else {
+        menu.setAttribute('data-fallback-open', '');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu?.hasAttribute('data-fallback-open')) {
+        closeFallbackMenu();
+        trigger?.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!menu?.hasAttribute('data-fallback-open')) return;
+      const target = event.target as Node | null;
+      if (target && !menu.contains(target) && !trigger?.contains(target)) {
+        closeFallbackMenu();
+      }
+    });
+  }
 
   menu?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
-      if (!desktopMql.matches && menu.hasAttribute('popover')) {
-        try {
-          if (menu.matches(':popover-open')) menu.hidePopover();
-        } catch (_) {}
-      }
+      if (!desktopMql.matches) closeMenu();
     });
   });
 </script>

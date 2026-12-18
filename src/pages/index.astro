@@ -11,7 +11,11 @@ import ContactFooter from '../components/ContactFooter.astro';
 import { portfolioData } from '../data/portfolio';
 ---
 
-<BaseLayout title={portfolioData.seo.title} description={portfolioData.seo.description}>
+<BaseLayout
+  title={portfolioData.seo.title}
+  description={portfolioData.seo.description}
+  author={portfolioData.profile.name}
+>
   <Navbar
     name={portfolioData.profile.name}
     monogram={portfolioData.profile.monogram}
